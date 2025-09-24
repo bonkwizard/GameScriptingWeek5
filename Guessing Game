@@ -1,0 +1,39 @@
+--[A guessing game by Marshall Turner.]--
+randomNum = 1
+answer = 0
+playAgain = true 
+againAnswer = y
+
+while playAgain == true do
+  
+  randomNum = math.random(1, 100)
+  print("Guess a number between 1 and 100.  You have 7 attempts.")
+  
+  for i = 1, 7 do
+    io.write("Attempt #" .. i .. ": ")
+    answer = tonumber(io.read())
+    if answer == nil then
+      print("Please input a number.")
+      answer = tonumber(io.read())
+      end
+    
+    if answer ~= randomNum then
+      print("Wrong!")
+      
+      else 
+      print("Correct!")
+      break
+      
+      end
+  end
+  io.write("Play again? (y/n): ")
+  againAnswer = io.read()
+  
+  
+  if againAnswer == "n" then
+    playAgain = false
+    else
+    playAgain = true
+    end
+end
+print("Thanks for playing!")
